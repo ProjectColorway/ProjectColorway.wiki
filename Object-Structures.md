@@ -69,3 +69,20 @@ interface ActiveColorwayObject {
         source: string | null 
 }
 ```
+
+# Sources
+There are 2 types of sources: online and offline. Online sources use URLs to store colorways and have the advantage of always being up-to-date as long as the hosted file is updated. Offline colorways use an array of all the colorways they contain and have the advantage of the colorways being mutable
+
+## Online
+An online source file should be in the form of a json object and have these 2 values:
+* `colorways` (Colorway[], required): the list of the colorways
+* `name` (string, optional): can help when adding the source to storage
+
+When saved, these sources are in the form of json objects with these 2 values:
+* `name` (string, required): the name of the online source
+* `url` (string, required): the URL of the source file
+
+## Offline
+An offline source should be in the form of a json object and have these 2 values:
+* `name` (string, required): the name of the offline source
+* `colorways` (Colorway[], required): the list of the colorways
