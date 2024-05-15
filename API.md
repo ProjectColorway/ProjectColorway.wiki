@@ -89,7 +89,7 @@ Styles.removeStyle("active-colorway");
 ```
 
 # Dispatcher API
-This API offers a few functions, but I'll focus on the one most useful for the implementation"
+This API offers a few functions, but I'll focus on the one most useful for the implementation:
 ## `onColorwayChanged(func)`
 Accepts a function with one variable that gets executed when the active colorway changes, returning a [Active Colorway Object](https://github.com/DaBluLite/ProjectColorway/wiki/Object-Structures#the-active-colorway-object) as said variable
 ### Syntax
