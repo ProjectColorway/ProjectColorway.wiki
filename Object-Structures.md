@@ -75,14 +75,58 @@ There are 2 types of sources: online and offline. Online sources use URLs to sto
 
 ## Online
 An online source file should be in the form of a json object and have these 2 values:
-* `colorways` (Colorway[], required): the list of the colorways
+* `colorways` ([Colorway](https://github.com/DaBluLite/ProjectColorway/wiki/Object-Structures#the-colorway-object)[], required): the list of the colorways
 * `name` (string, optional): can help when adding the source to storage
+
+as seen in the example below:
+```json
+{
+    "colorways": [
+        {  
+            "name": "Colorway",
+            "author": "dablulite",
+            "authorID": "582170007505731594",
+            "accent": "#7cacf8",
+            "primary": "#282828",
+            "secondary": "#474747",
+            "tertiary": "#3c3c3c",
+            "colors": ["accent", "primary", "secondary", "tertiary"]
+        }
+    ]
+}
+```
 
 When saved, these sources are in the form of json objects with these 2 values:
 * `name` (string, required): the name of the online source
 * `url` (string, required): the URL of the source file
 
+as seen below:
+```json
+{ "name": "Project Colorway", "url": "https://raw.githubusercontent.com/DaBluLite/ProjectColorway/master/index.json" }
+```
+
+A proper implementation will need to fetch that URL, parse it as JSON, and get the `colorways` Array. It is also advised to have some amount of error handling for malformed sources
+
 ## Offline
 An offline source should be in the form of a json object and have these 2 values:
 * `name` (string, required): the name of the offline source
-* `colorways` (Colorway[], required): the list of the colorways
+* `colorways` ([Colorway](https://github.com/DaBluLite/ProjectColorway/wiki/Object-Structures#the-colorway-object)[], required): the list of the colorways
+
+as seen in the example below:
+```json
+{
+    "name": "Custom",
+    "colorways": [
+        {  
+            "name": "Colorway",
+            "author": "dablulite",
+            "authorID": "582170007505731594",
+            "accent": "#7cacf8",
+            "primary": "#282828",
+            "secondary": "#474747",
+            "tertiary": "#3c3c3c",
+            "colors": ["accent", "primary", "secondary", "tertiary"]
+        }
+    ]
+}
+```
